@@ -142,9 +142,10 @@ html.scaled .overview-page {
   color: #6a6b67;
 }
 
+/* The last line of the caption stands on the same line as the number */
 .screen-main {
   display: flex;
-  align-items: flex-end;
+  align-items: last baseline;
   gap: 10px;
   margin-top: auto;
 }
@@ -165,7 +166,6 @@ html.scaled .overview-page {
 
 .screen-main .mono {
   color: #8b8c87;
-  padding-bottom: 4px;
 }
 
 .screen-caviar .screen-main b {
@@ -184,6 +184,7 @@ html.scaled .overview-page {
 
 .screen-row > span {
   display: grid;
+  align-content: start;
   gap: 4px;
   min-width: 0;
 }

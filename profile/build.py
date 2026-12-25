@@ -13,7 +13,7 @@ H2 = "with a high bar."
 ROWS = [("STACK", "React · TypeScript · JavaScript"),
         ("STATUS", "Open to work")]
 HANDLE = "jettsba"
-B_LABEL, B_TEXT, B_RANK = "BUG BOUNTY", "Top 300 on Standoff 365", "298"
+B_LABEL, B_TEXT, B_RANK = "BUG BOUNTY", "Top 250 on Standoff 365 in 2026", "222"
 
 
 def screen(x, y, w, h, rx, step, op, stroke=""):

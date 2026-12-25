@@ -75,8 +75,8 @@ export const PAGES = {
       ru: "Web security: баг-баунти и ИИ-пентест · Максим Ковшар",
     },
     text: {
-      en: "Independent vulnerability research, top 300 on Standoff 365, and my own AI pentest system: agents test hypotheses and collect proof, I check every finding.",
-      ru: "Независимый поиск уязвимостей, топ-300 на Standoff 365 и своя система ИИ-пентеста: агенты проверяют гипотезы и собирают доказательства, я проверяю каждую находку.",
+      en: "Independent vulnerability research, top 250 on Standoff 365 in 2026, and my own AI pentest system: agents test hypotheses and collect proof, I check every finding.",
+      ru: "Независимый поиск уязвимостей, топ-250 на Standoff 365 за 2026 год и своя система ИИ-пентеста: агенты проверяют гипотезы и собирают доказательства, я проверяю каждую находку.",
     },
   },
   "work/lightweight": {

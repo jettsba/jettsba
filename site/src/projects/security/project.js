@@ -7,7 +7,7 @@ export default {
     ru: "Независимые исследования и система ИИ-пентеста",
   },
   kind: "bounty",
-  note: { en: "Top 300 on Standoff 365", ru: "Топ 300 на Standoff 365" },
+  note: { en: "Top 250 on Standoff 365 in 2026", ru: "Топ 250 на Standoff 365 за 2026 год" },
 
   from: "2026-07",
   to: "2026-12",
@@ -35,14 +35,14 @@ export default {
     { id: "cvp", label: { en: "CVP", ru: "CVP" } },
   ],
   stats: [
-    { value: "298", label: { en: "place on the platform", ru: "место на платформе" } },
+    { value: "222", label: { en: "place in 2026", ru: "место за 2026 год" } },
     { value: "8,700", label: { en: "points", ru: "баллов" } },
     { value: "6", label: { en: "accepted reports", ru: "принятых отчетов" } },
   ],
 
   lead: {
-    en: "I look for vulnerabilities in live services of large companies. I am in the top 300 on Standoff 365 and a member of Anthropic's Cyber Verification Program. For this work I built my own AI pentest system: agents map the target, test hypotheses and collect proof. I set the direction, check every finding and write the report.",
-    ru: "Ищу уязвимости в живых сервисах крупных компаний, вхожу в топ-300 на платформе Standoff 365 и являюсь участником Anthropic Cyber Verification Program. Специально под эту работу собрал свою систему ИИ-пентеста: агенты строят карту цели, проверяют гипотезы и складывают доказательства. Я задаю направление, проверяю каждую находку и формирую отчет.",
+    en: "I look for vulnerabilities in live services of large companies. I made the top 250 on Standoff 365 in 2026 and I am a member of Anthropic's Cyber Verification Program. For this work I built my own AI pentest system: agents map the target, test hypotheses and collect proof. I set the direction, check every finding and write the report.",
+    ru: "Ищу уязвимости в живых сервисах крупных компаний, вошел в топ-250 платформы Standoff 365 за 2026 год и являюсь участником Anthropic Cyber Verification Program. Специально под эту работу собрал свою систему ИИ-пентеста: агенты строят карту цели, проверяют гипотезы и складывают доказательства. Я задаю направление, проверяю каждую находку и формирую отчет.",
   },
   points: {
     en: [

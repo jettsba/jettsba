@@ -25,6 +25,7 @@ scripts/        dev server and build
 src/
   index.html    template of every page
   css/          one file per part of the interface
+  cv/           CV in two languages, the key opens the one of the current language
   fonts/
   js/
     main.js         start

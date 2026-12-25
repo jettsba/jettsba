@@ -48,9 +48,11 @@ const headlineHtml = () => `
     <span class="headline-dim"><span class="line">${textHtml("dim1")}</span>
       <span class="line">${textHtml("dim2")}${textHtml("cutout", "span", "cutout")}${textHtml("dim3")}</span></span></h2>`;
 
+const linkOf = (id) => person.links.find((link) => link.id === id);
+
 // The key keeps the width of the longer label, otherwise the email next to it would move
 const cvKeyHtml = ({ href }) => `
-  <a class="key accent" href="${href}" target="_blank" rel="noopener">
+  <a class="key accent" href="${say(href)}" target="_blank" rel="noopener">
     <span class="fixed-width">${textHtml("cv")}${LANGUAGES.map(
       (language) => `<span aria-hidden="true">${texts[language].cv}</span>`,
     ).join("")}</span>
@@ -229,7 +231,6 @@ let translateTimer = 0;
 
 export default {
   html() {
-    const linkOf = (id) => person.links.find((link) => link.id === id);
     return `
       <section class="overview" aria-label="${escapeHtml(say(sections[0].label))}">
         <div class="overview-page">
@@ -276,6 +277,8 @@ export default {
       element.setAttribute("aria-label", textOf(element.dataset.tLabel));
       element.title = textOf(element.dataset.tLabel);
     });
+
+    overview.querySelector(".key.accent").href = say(linkOf("cv").href);
 
     overview.classList.add("flipping");
     if (phone.matches) translateHeadline(headline);

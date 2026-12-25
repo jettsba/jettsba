@@ -28,6 +28,14 @@ export default {
       value: "hello@jettsba.dev",
       href: "mailto:hello@jettsba.dev",
     },
-    { id: "cv", label: "CV", value: "cv.pdf", href: "/cv.pdf" },
+    {
+      id: "cv",
+      label: "CV",
+      value: "cv.pdf",
+      href: {
+        en: "/cv/Maxim_Kovshar_Frontend_EN.pdf",
+        ru: "/cv/Maxim_Kovshar_Frontend_RU.pdf",
+      },
+    },
   ],
 };

@@ -14,6 +14,7 @@ const TYPES = {
   ".html": "text/html",
   ".ico": "image/x-icon",
   ".js": "text/javascript",
+  ".pdf": "application/pdf",
   ".png": "image/png",
   ".svg": "image/svg+xml",
   ".webp": "image/webp",

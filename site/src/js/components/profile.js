@@ -19,7 +19,8 @@ export function profileHtml() {
     <div class="grille" aria-hidden="true"></div>`;
 }
 
-function contactHtml({ id, label, value, href }) {
+function contactHtml({ id, label, value, href: address }) {
+  const href = say(address);
   const isMail = id === "email";
   const hint = href.startsWith("https:") ? href.replace(/^https:\/\/(www\.)?|\/$/g, "") : value;
   return `

@@ -31,7 +31,7 @@ export const urlOf = (page, language) => ORIGIN + pathOf(page, language);
 /* Structured data for search engines */
 
 function personSchema(say) {
-  const links = person.links.map(({ href }) => href);
+  const links = person.links.map(({ href }) => say(href));
   return {
     "@type": "Person",
     "@id": PERSON_ID,

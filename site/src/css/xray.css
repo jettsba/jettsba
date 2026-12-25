@@ -1,0 +1,321 @@
+/* Size and position of the lens, registered to be animated */
+@property --hole {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --mx {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: -999px;
+}
+
+@property --my {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: -999px;
+}
+
+/* Dev mode key */
+.xray-key {
+  padding: 5px 9px;
+  letter-spacing: 0;
+}
+
+.xray-key::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 5px;
+  bottom: 5px;
+  width: 1px;
+  background: var(--mid);
+}
+
+.xray-key[aria-pressed="true"]::before {
+  transform: translateY(calc(-1 * var(--lift)));
+}
+
+/* Word that opens the code */
+.cutout {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background: var(--cut, none) 0 0 / 240px 60px #121212;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 1px 0 #fff);
+  cursor: pointer;
+}
+
+/* Overview with a hole in it */
+.stage-body:has(> .overview) {
+  min-height: auto;
+}
+
+.overview {
+  position: relative;
+  flex: 1 0 auto;
+  --hole: 0px;
+  transition: --hole 260ms var(--ease);
+}
+
+.overview.peek {
+  --hole: 62px;
+}
+
+.overview.dev {
+  --hole: 118px;
+}
+
+.overview.dev.away {
+  --hole: 0px;
+}
+
+.stage:has(.overview.dev),
+.stage:has(.overview.dev) * {
+  cursor: none !important;
+}
+
+.overview.dev > .overview-page {
+  pointer-events: none;
+}
+
+/* Code under the page */
+.xray-code {
+  position: absolute;
+  inset: 1px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: calc(var(--radius, 14px) - 1px);
+  background: #121212;
+  isolation: isolate;
+  visibility: hidden;
+  clip-path: circle(
+    var(--hole) at calc(var(--mx) + var(--pad-x) - 1px) calc(var(--my) + var(--pad-y) - 1px)
+  );
+}
+
+.armed .xray-code {
+  visibility: visible;
+}
+
+.xray-clip {
+  position: absolute;
+  inset: calc(-1 * var(--pad-y)) calc(-1 * var(--pad-x));
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform;
+  contain: strict;
+}
+
+.xray-sheet {
+  position: absolute;
+  margin: -1px 0 0 -1px;
+}
+
+/* Styles in the background */
+.xray-css {
+  position: absolute;
+  overflow: hidden;
+  padding: 6px 12px;
+  column-gap: 20px;
+  column-fill: auto;
+  font:
+    400 10.5px/15px "Spline Sans Mono",
+    monospace;
+  color: #70716c;
+}
+
+.xray-css p {
+  min-height: 15px;
+  margin: 0;
+  padding-left: calc(30px + var(--indent) + 2ch);
+  text-indent: -2ch;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+
+.xray-css b {
+  position: absolute;
+  left: 0;
+  width: 22px;
+  text-indent: 0;
+  text-align: right;
+  font-weight: 400;
+  color: #454642;
+}
+
+.xray-css i {
+  font-style: normal;
+  color: #8b8c87;
+}
+
+.xray-css s {
+  text-decoration: none;
+  color: #60615c;
+}
+
+/* Markup of the elements */
+.xray-sheet pre {
+  position: absolute;
+  margin: 0;
+  padding: 0 4px;
+  font-family: "Spline Sans Mono", monospace;
+  white-space: pre;
+  color: #a3a49e;
+}
+
+.xray-sheet pre.tab {
+  background: #121212;
+}
+
+.xray-plate {
+  position: absolute;
+  background: #121212;
+}
+
+.xray-sheet em {
+  font-style: normal;
+  color: #ff6a24;
+}
+
+.xray-sheet u {
+  text-decoration: none;
+  color: #a9c79b;
+}
+
+.xray-sheet pre b {
+  font-weight: 400;
+  color: #f1f1ec;
+}
+
+.xray-sheet pre s {
+  text-decoration: none;
+  color: #83847f;
+}
+
+/* Frames */
+.xray-box {
+  position: absolute;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgb(255 106 36 / 0.45);
+}
+
+.xray-box.solid {
+  border-radius: 8px;
+  background: #121212;
+}
+
+.xray-css q {
+  quotes: none;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.22);
+  text-indent: 0;
+}
+
+/* Edge of the lens */
+.xray-lens {
+  position: absolute;
+  left: calc(var(--mx) + var(--pad-x));
+  top: calc(var(--my) + var(--pad-y));
+  width: calc(var(--hole) * 2);
+  height: calc(var(--hole) * 2);
+  translate: -50% -50%;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.22);
+  opacity: 0;
+  transition: opacity 0s 240ms;
+}
+
+.peek .xray-lens,
+.dev:not(.away) .xray-lens {
+  opacity: 1;
+  transition: none;
+}
+
+/* Hint in the corner */
+.xray-banner {
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 10px 8px 14px;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.05) 1px, transparent 1.4px) 0 0 / 5px 5px,
+    var(--lcd);
+  color: #8b8c87;
+  box-shadow:
+    inset 0 2px 8px rgb(0 0 0 / 0.7),
+    0 10px 20px -10px rgb(0 0 0 / 0.45);
+  position: fixed;
+  right: calc(var(--gap) + var(--inspector, 0px) + 24px);
+  bottom: calc(var(--gap) + 20px);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 16px;
+  transition:
+    opacity 200ms var(--ease),
+    translate 320ms var(--ease);
+}
+
+.xray-banner kbd {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.08);
+  color: #c9c9c4;
+}
+
+.dev > .xray-banner {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Not needed in the fading copy */
+.stage-ghost .xray-code,
+.stage-ghost .xray-lens,
+.stage-ghost .xray-banner {
+  display: none !important;
+}
+
+/* Forced colors */
+@media (forced-colors: active) {
+  .cutout {
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* No dev mode on touch screens and phones */
+@media not ((hover: hover) and (pointer: fine)), (width < 768px), (height <= 560px) {
+  .xray-lens,
+  .xray-code,
+  .xray-banner,
+  .xray-key {
+    display: none;
+  }
+
+  .cutout {
+    color: inherit;
+    -webkit-text-fill-color: currentColor;
+    background: none;
+    filter: none;
+    cursor: auto;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .overview {
+    transition: none;
+  }
+}

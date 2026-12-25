@@ -1,0 +1,50 @@
+/* Scrollbar of the stage, a strip of notches at the edge of the window */
+.scrollbar {
+  position: fixed;
+  z-index: 8;
+  top: var(--gap);
+  right: 0;
+  bottom: var(--gap);
+  width: 10px;
+  overflow: hidden;
+  pointer-events: none;
+  touch-action: none;
+}
+
+.scrollbar::before,
+.scrollbar i {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 6px;
+  background: repeating-linear-gradient(rgb(0 0 0 / 0.15) 0 1px, transparent 0 7px);
+  transform: translateX(100%);
+  transition: transform 340ms var(--ease-panel);
+}
+
+.scrollbar i {
+  width: 8px;
+  background: repeating-linear-gradient(rgb(0 0 0 / 0.62) 0 1px, transparent 0 7px);
+  --from: round(up, var(--top, 0px), 7px);
+  clip-path: inset(var(--from) 0 calc(100% - var(--from) - var(--size, 0px)) 0);
+}
+
+.scrollbar.on::before,
+.scrollbar.on i {
+  transform: none;
+  transition-duration: 220ms;
+}
+
+/* Mouse */
+@media (hover: hover) and (pointer: fine) {
+  .scrollbar.on {
+    pointer-events: auto;
+  }
+}
+
+/* Phones */
+@media (width < 768px), (height <= 560px) {
+  .scrollbar {
+    display: none;
+  }
+}

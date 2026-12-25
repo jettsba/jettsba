@@ -1,0 +1,368 @@
+/* Card */
+.inspector-card {
+  width: 340px;
+  height: 100%;
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: auto;
+}
+
+/* Way in */
+html:not(.animated) .inspector-card.boot {
+  animation: dock var(--t-panel) var(--ease-panel) backwards;
+}
+
+@keyframes dock {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+
+/* Header */
+.inspector-card h3 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  margin-top: -6px;
+}
+
+.inspector-card.tool-card h3 {
+  margin: 4px 0 12px;
+}
+
+.inspector-top {
+  --tile: 62px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.inspector-card .inspector-top .label {
+  margin-bottom: 5px;
+}
+
+.inspector-card .inspector-top h3 {
+  margin: 0;
+  font-size: 26px;
+}
+
+/* Next project */
+.inspector-next {
+  display: grid;
+  gap: 14px;
+  margin-top: auto;
+}
+
+.inspector-next + .inspector-foot {
+  margin-top: 2px;
+}
+
+/* Lists and facts */
+.scope {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 12px;
+}
+
+.scope li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.also {
+  margin-top: -4px;
+  color: var(--muted);
+  text-transform: none;
+}
+
+.inspector-card .label {
+  margin-bottom: -6px;
+}
+
+.inspector-card .facts {
+  margin-top: 0;
+}
+
+.inspector-card .facts dd {
+  line-height: 1.35;
+}
+
+.links {
+  display: grid;
+  gap: 10px;
+}
+
+/* Readouts */
+.inspector-card .readout {
+  padding: 13px 14px 12px;
+}
+
+.inspector-card .readout:first-child {
+  flex-grow: 2;
+}
+
+.inspector-card .readout:not(:first-child) {
+  flex-basis: 90px;
+}
+
+.inspector-card .readout b {
+  font-size: 28px;
+  word-spacing: -0.2em;
+}
+
+/* Duties */
+.duties {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.duties li {
+  padding: 8px 12px 9px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06);
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.duties b {
+  display: block;
+  margin-bottom: 1px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Links to projects */
+.project-links {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.project-link {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  padding: 11px 14px 11px 12px;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 8px 14px -12px rgb(0 0 0 / 0.4);
+  transition:
+    transform var(--t-ui) var(--ease),
+    box-shadow var(--t-ui) var(--ease);
+}
+
+.project-link:active {
+  transform: translateY(1.5px);
+  transition-duration: var(--t-press);
+}
+
+.project-link b {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.project-link small {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* Footer */
+.inspector-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Mouse */
+@media (hover: hover) and (pointer: fine) {
+  .project-link:hover {
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 0 0 1px rgb(0 0 0 / 0.2),
+      0 8px 14px -10px rgb(0 0 0 / 0.45);
+  }
+}
+
+/* Tablets, the inspector slides over the page */
+@media (768px <= width < 1024px) and (height > 560px),
+  (768px <= width <= 1100px) and (560px < height < 640px) {
+  .tool-card {
+    width: auto;
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 14px 16px;
+    align-content: start;
+  }
+
+  .tool-card .label {
+    margin: 0;
+  }
+
+  .tool-card h3 {
+    font-size: 24px;
+  }
+
+  .tool-card .project-links {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+  }
+
+  .tool-card .project-link {
+    --tile: 36px;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 10px;
+    min-height: 58px;
+    padding: 8px 10px;
+  }
+
+  .tool-card .project-link b {
+    font-size: 14px;
+  }
+
+  .inspector-card {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.8),
+      0 0 0 1px rgb(0 0 0 / 0.1),
+      0 24px 60px -16px rgb(0 0 0 / 0.5);
+  }
+}
+
+/* Phones */
+@media (width < 768px), (height <= 560px) {
+  .inspector-card {
+    width: auto;
+    height: auto;
+    padding: 20px 16px 18px;
+    gap: 18px;
+  }
+
+  .inspector-card .inspector-top h3,
+  .inspector-card h3 {
+    font-size: 30px;
+  }
+
+  .inspector-card > h3 {
+    margin-top: 0;
+  }
+
+  .inspector-card .mono,
+  .inspector-card .readout .mono {
+    font-size: 12px;
+  }
+
+  .inspector-card .label {
+    margin-bottom: -8px;
+  }
+
+  .inspector-card .facts > div {
+    grid-template-columns: 104px 1fr;
+    padding: 9px 0;
+    align-items: baseline;
+  }
+
+  .inspector-card .facts dd {
+    font-size: 14px;
+  }
+
+  .inspector-card .scope {
+    gap: 11px 12px;
+  }
+
+  .inspector-card .also {
+    margin-top: -6px;
+    font-size: 13px;
+  }
+
+  .inspector-card .chips {
+    gap: 10px 8px;
+  }
+
+  .inspector-card .chips .chip {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
+  .inspector-card .links {
+    gap: 12px;
+  }
+
+  .inspector-card .key.wide {
+    min-height: 44px;
+    padding-inline: 14px;
+    font-size: 14px;
+  }
+
+  .inspector-card .duties {
+    gap: 8px;
+  }
+
+  .inspector-card .duties li {
+    padding: 11px 13px 12px;
+    font-size: 14px;
+  }
+
+  .inspector-card .duties b {
+    margin-bottom: 3px;
+    font-size: 16px;
+  }
+
+  .inspector-foot .key {
+    min-height: 40px;
+  }
+
+  .inspector-foot .key::after {
+    content: "";
+    position: absolute;
+    inset: -5px -4px;
+  }
+
+  .inspector-foot {
+    gap: 18px;
+  }
+
+  .inspector-foot > .key {
+    flex: 1;
+    max-width: 280px;
+    justify-content: center;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html .inspector-card.boot {
+    animation: swap 160ms ease backwards !important;
+  }
+}

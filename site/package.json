@@ -1,0 +1,14 @@
+{
+  "name": "jettsba.dev",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio of Maxim Kovshar, frontend developer",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.js",
+    "build": "node scripts/build.js"
+  }
+}

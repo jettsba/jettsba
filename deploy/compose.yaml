@@ -1,0 +1,20 @@
+# No ports: the shared Caddy of the server finds the site as jettsba:8080 in the edge network
+name: jettsba
+
+services:
+  site:
+    image: ghcr.io/jettsba/jettsba:${TAG:?}
+    container_name: jettsba
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/data]
+    mem_limit: 96m
+    networks: [edge]
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"
+
+networks:
+  edge:
+    external: true

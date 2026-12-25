@@ -1,0 +1,239 @@
+/* Entry */
+.entry {
+  z-index: 1;
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 14px 8px 18px;
+  margin: 0 -8px;
+  border-radius: 8px;
+  transition:
+    background 220ms var(--ease),
+    box-shadow 220ms var(--ease);
+}
+
+/* Ribbon with a dot for every month */
+.ribbon {
+  padding: 14px 16px 10px;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.05) 1px, transparent 1.4px) 0 0 / 5px 5px,
+    var(--lcd);
+  box-shadow: inset 0 2px 8px rgb(0 0 0 / 0.6);
+}
+
+.ribbon-dots {
+  display: grid;
+  grid-template-columns: repeat(var(--months, 24), 1fr);
+  justify-items: center;
+  align-items: center;
+  height: 26px;
+}
+
+.ribbon-dots i {
+  width: calc(3px + var(--load) * 4px);
+  height: calc(3px + var(--load) * 4px);
+  border-radius: 50%;
+  background: var(--lcd-ink);
+  opacity: calc(0.16 + var(--load) * 0.4);
+  transition:
+    transform var(--t-ui) var(--ease),
+    background var(--t-ui) var(--ease),
+    box-shadow var(--t-ui) var(--ease);
+}
+
+.ribbon-dots i.later {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px #6d6e6a;
+  opacity: 1;
+}
+
+.ribbon-dots i.on {
+  background: var(--orange);
+  opacity: 1;
+  transform: scale(1.4);
+  box-shadow: 0 0 8px rgb(255 79 0 / 0.7);
+}
+
+.ribbon-dots i.now {
+  outline: 1.5px solid var(--orange);
+  outline-offset: 4px;
+  opacity: 1;
+}
+
+.ribbon-foot {
+  display: grid;
+  grid-template-columns: repeat(var(--years, 2), 1fr);
+  margin-top: 6px;
+  color: #8b8c87;
+}
+
+/* Work and study marks */
+.swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex: none;
+}
+
+.work .swatch {
+  background: var(--orange);
+}
+
+.study .swatch {
+  background: var(--mid);
+}
+
+/* Years */
+.years {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--years, 2), minmax(0, 1fr));
+  margin-top: 18px;
+}
+
+.year {
+  padding: 16px 18px 0;
+  border-left: 1px solid var(--line);
+}
+
+.year:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.year:last-child {
+  padding-right: 0;
+}
+
+.year h3 {
+  font:
+    900 clamp(44px, 8cqi, 92px)/0.9 "Doto",
+    monospace;
+  letter-spacing: -0.04em;
+  color: var(--mid);
+  margin-bottom: 14px;
+}
+
+.year.current h3 {
+  color: var(--orange);
+}
+
+.entry::before {
+  content: "";
+  position: absolute;
+  inset: 0 8px auto;
+  height: 1px;
+  background: var(--line);
+}
+
+.entry.selected::before,
+.entry.selected + .entry::before {
+  opacity: 0;
+}
+
+.entry .mono {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.entry b {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.entry .muted {
+  font-size: 14px;
+}
+
+.entry .duration {
+  margin-left: auto;
+  color: var(--ink);
+}
+
+.entry .about {
+  margin-top: 6px;
+  max-width: 46ch;
+  line-height: 1.45;
+}
+
+.scaled .entry .about {
+  max-width: min(
+    46ch,
+    (100 * var(--vw) - var(--left) - 3 * var(--gap) - var(--inspector-width) - 2 * var(--pad-x)) /
+      var(--years) - 18px
+  );
+}
+
+.entry.selected .swatch {
+  box-shadow:
+    0 0 0 2px rgb(255 79 0 / 0.2),
+    0 0 8px rgb(255 79 0 / 0.6);
+}
+
+/* Narrow stage */
+@container (width <= 540px) {
+  .years {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    margin-top: 12px;
+  }
+
+  .year,
+  .year:first-child,
+  .year:last-child {
+    padding: 14px 0 0;
+    border-left: 0;
+  }
+
+  .year h3 {
+    font-size: 44px;
+    margin-bottom: 8px;
+  }
+}
+
+/* Mouse */
+@media (hover: hover) and (pointer: fine) {
+  .entry:not(.selected):hover {
+    background: rgb(255 255 255 / 0.42);
+    transition-duration: 90ms;
+  }
+}
+
+/* Phones */
+@media (width < 768px), (height <= 560px) {
+  .years {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+
+  .year,
+  .year:first-child,
+  .year:last-child {
+    padding: 14px 0 0;
+    border-left: 0;
+  }
+
+  .ribbon {
+    padding: 12px 10px 8px;
+  }
+
+  .ribbon-dots {
+    height: 20px;
+  }
+
+  .ribbon-dots i {
+    width: calc(2px + var(--load) * 3px);
+    height: calc(2px + var(--load) * 3px);
+  }
+  body[data-section="timeline"][data-inspector="on"] :is(.years, .highlight) {
+    display: none;
+  }
+}

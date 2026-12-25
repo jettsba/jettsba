@@ -1,0 +1,35 @@
+# Lives inside the container. Https and the domain are up to the shared Caddy of the server
+{
+	admin off
+	persist_config off
+}
+
+:8080 {
+	root /srv
+	encode zstd gzip
+
+	header {
+		Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://void-room.space https://api.github.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	# File names have no hashes, so the browser asks if code has changed. Pictures and fonts can wait
+	@media path *.webp *.png *.svg *.ico *.woff2
+	@code not path *.webp *.png *.svg *.ico *.woff2
+	header @media Cache-Control max-age=604800
+	header @code Cache-Control no-cache
+
+	file_server
+
+	# An unknown address opens the main page in its language, the status is still 404
+	handle_errors {
+		header Cache-Control no-store
+		@en path /en/*
+		rewrite @en /en/index.html
+		@other not path /en/*
+		rewrite @other /index.html
+		file_server
+	}
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="base" x2="0" y2="1"><stop stop-color="#1d1d1f"/><stop offset="1" stop-color="#0a0a0b"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <path fill="url(#base)" d="M0 0h100v100H0z"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#fff" stroke-width="5" opacity=".28" filter="url(#glow)"/>
+  <circle cx="50" cy="50" r="25" fill="#070708" stroke="#f1f1ec" stroke-width="3.4"/>
+</svg>

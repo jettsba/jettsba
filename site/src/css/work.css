@@ -1,0 +1,271 @@
+/* Grid */
+.cards {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 12px;
+}
+
+/* Card */
+.card {
+  --tone: var(--mid);
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 10px;
+  padding: 14px 14px 12px;
+  border-radius: 12px;
+  background: linear-gradient(var(--key-top), var(--key-bottom));
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 3px 6px -2px rgb(0 0 0 / 0.16);
+  overflow: hidden;
+  transition:
+    transform var(--t-release) var(--ease),
+    box-shadow var(--t-release) var(--ease);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  width: 36px;
+  height: 4px;
+  border-radius: 0 0 3px 3px;
+  background: var(--tone);
+  transform-origin: left;
+  transition: transform var(--t-ui) var(--ease);
+}
+
+.card.commercial {
+  --tone: var(--orange);
+}
+
+.card:active {
+  transform: translateY(1.5px);
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 0.08),
+    0 0 0 1px rgb(0 0 0 / 0.18);
+  transition-duration: var(--t-press);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+}
+
+/* Cover */
+.card-art {
+  container-type: size;
+  min-height: 0;
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.08);
+  overflow: hidden;
+}
+
+.cover {
+  --unit: min(1cqh, 0.84cqw);
+  --inset: 9;
+  height: 100cqh;
+  display: grid;
+  grid-template: 100% / minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: calc(7 * var(--unit));
+}
+
+/* App icon */
+.tile {
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--tile, 44px);
+  aspect-ratio: 1;
+  border-radius: 22%;
+  overflow: hidden;
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 0.3),
+    0 6px 12px -4px rgb(0 0 0 / 0.4);
+}
+
+.tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 0 0 1px rgb(255 255 255 / 0.07);
+}
+
+/* Icon and pattern of the cover */
+.cover .tile {
+  --tile: calc(44 * var(--unit));
+  z-index: 1;
+}
+
+.cover-wing {
+  width: calc(200 * var(--unit));
+  height: calc(100 * var(--unit));
+  overflow: visible;
+}
+
+.cover-wing.left {
+  justify-self: end;
+  transform: scaleX(-1);
+}
+
+/* Card text */
+.card-body b {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.card-body .mono {
+  display: block;
+  margin-top: 5px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.card-foot {
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.scaled .card-foot {
+  white-space: normal;
+}
+
+html.tall .cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Mouse */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 0 0 1px rgb(0 0 0 / 0.2),
+      0 3px 6px -2px rgb(0 0 0 / 0.16);
+  }
+
+  .card:hover::before {
+    transform: scaleX(1.6);
+  }
+}
+
+/* Wide grid, the outer columns show one half of the cover */
+@media (width >= 1024px) and (height > 560px),
+  (width >= 768px) and (height > 560px) and (orientation: landscape) {
+  .card:nth-child(3n + 1) .cover {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding-left: calc(var(--inset) * var(--unit));
+  }
+
+  .card:nth-child(3n) .cover {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-right: calc(var(--inset) * var(--unit));
+  }
+
+  .card:nth-child(3n + 1) .cover-wing.left,
+  .card:nth-child(3n) .cover-wing.right {
+    display: none;
+  }
+}
+
+/* Whole cover in a single column */
+@media (width < 768px), (height <= 560px), (width < 1024px) and (orientation: portrait) {
+  .cover-wing.left {
+    --orange: var(--ink);
+  }
+
+  .cover-wing.left .right-only {
+    display: none;
+  }
+}
+
+/* Upright tablets */
+@media (768px <= width < 1024px) and (height > 560px) and (orientation: portrait) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(max-content, 1fr);
+  }
+
+  .card {
+    grid-template: "art top" auto "art body" 1fr "art foot" auto / minmax(0, 1.35fr) minmax(0, 1fr);
+    column-gap: 16px;
+  }
+
+  .card-top {
+    grid-area: top;
+  }
+
+  .card-art {
+    grid-area: art;
+  }
+
+  .card-body {
+    grid-area: body;
+    align-self: end;
+  }
+
+  .card-foot {
+    grid-area: foot;
+  }
+
+  .card .card-foot {
+    white-space: normal;
+  }
+}
+
+/* Phones */
+@media (width < 768px), (height <= 560px) {
+  .cards {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-auto-rows: auto;
+  }
+
+  .card {
+    grid-template-rows: auto auto auto;
+    align-content: start;
+  }
+
+  .card-art {
+    height: 124px;
+  }
+
+  .card-foot {
+    white-space: normal;
+  }
+
+  .card-body b {
+    font-size: 16px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition-property: color, box-shadow !important;
+  }
+}

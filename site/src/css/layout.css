@@ -1,0 +1,270 @@
+/* Registered, so that they can be animated */
+@property --inspector {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --screw-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #b5b6b2;
+}
+
+/* Device: profile, menu and contacts on the left, stage in the middle, inspector on the right */
+.device {
+  --left: clamp(280px, calc(22 * var(--vw, 1vw)), 340px);
+  height: 100dvh;
+  transform-origin: 0 0;
+  padding: var(--gap);
+  display: grid;
+  grid-template-columns: var(--left) var(--gap) minmax(0, 1fr) var(--inspector);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "profile . stage insp" "menu . stage insp" "contacts . stage insp";
+  row-gap: var(--gap);
+  transition: --inspector var(--t-panel) var(--ease-panel);
+}
+
+body[data-inspector="on"] .device {
+  --inspector: var(--inspector-width);
+}
+
+/* Panel */
+.panel {
+  position: relative;
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 0 0 1px rgb(0 0 0 / 0.07),
+    0 14px 30px -22px rgb(0 0 0 / 0.45);
+}
+
+/* Screws in the corners */
+.profile,
+.stage {
+  --screw: radial-gradient(circle at 3px 3px, var(--screw-color) 0 2.2px, transparent 2.8px)
+    no-repeat;
+  background:
+    var(--screw) top 9px left 9px / 6px 6px,
+    var(--screw) top 9px right 9px / 6px 6px,
+    var(--screw) bottom 9px left 9px / 6px 6px,
+    var(--screw) bottom 9px right 9px / 6px 6px,
+    var(--panel);
+}
+
+/* Stage */
+.stage {
+  grid-area: stage;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  --pad-y: 24px;
+  --pad-x: 26px;
+  padding: var(--pad-y) var(--pad-x);
+  overflow: hidden auto;
+  outline: none;
+}
+
+.stage-body {
+  position: relative;
+  container-type: inline-size;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* New page on the stage */
+html:not(.animated) .stage-body.boot > * {
+  animation: shutter 260ms var(--ease) backwards;
+}
+
+html:not(.animated) .stage-body.boot > *:nth-child(2) {
+  animation-delay: 40ms;
+}
+
+html:not(.animated) .stage-body.boot > *:nth-child(3) {
+  animation-delay: 80ms;
+}
+
+@keyframes shutter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Copy of the old page, it fades out over the new one */
+.stage-ghost {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.stage-ghost > .stage-body {
+  position: absolute;
+}
+
+.stage-ghost * {
+  animation: none !important;
+}
+
+/* First load */
+.power .device > * {
+  animation: power 420ms var(--ease) backwards;
+}
+
+.power .device > :nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.power .device > :nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.power .device > :nth-child(4) {
+  animation-delay: 60ms;
+}
+
+@keyframes power {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+@keyframes flicker {
+  0% {
+    filter: brightness(0.2);
+  }
+  20% {
+    filter: brightness(1.4);
+  }
+  32% {
+    filter: brightness(0.3);
+  }
+  48% {
+    filter: brightness(1);
+  }
+}
+
+/* Inspector column */
+.inspector {
+  grid-area: insp;
+  padding-left: var(--gap);
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* Tablets, the inspector slides over the page */
+@media (768px <= width < 1024px) and (height > 560px),
+  (768px <= width <= 1100px) and (560px < height < 640px) {
+  body[data-inspector="on"] .device {
+    --inspector: 0px;
+  }
+
+  .inspector {
+    position: fixed;
+    top: var(--gap);
+    right: var(--gap);
+    bottom: var(--gap);
+    z-index: 6;
+    padding-left: 0;
+    transform: translateX(calc(100% + 32px));
+    transition: transform var(--t-panel) var(--ease-panel);
+  }
+
+  body[data-section="stack"] .inspector {
+    top: auto;
+    left: calc(var(--gap) * 2 + clamp(280px, calc(22 * var(--vw, 1vw)), 340px));
+    height: 236px;
+    transform: translateY(calc(100% + 32px));
+  }
+
+  body[data-inspector="on"]:not([data-section="work"]) .inspector,
+  body.facts-on .inspector {
+    transform: none;
+  }
+}
+
+/* Low windows */
+@media (768px <= width < 1024px) and (height <= 780px), (width >= 768px) and (height < 640px) {
+  .stage {
+    --pad-y: 16px;
+  }
+}
+
+/* Phones */
+@media (width < 768px), (height <= 560px) {
+  .device {
+    height: auto;
+    min-height: 100dvh;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "profile" "stage" "insp" "contacts";
+    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+      calc(96px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    --inspector: 0px;
+  }
+
+  .stage {
+    --pad-y: 18px;
+    --pad-x: 16px;
+    overflow: visible;
+    padding-bottom: 20px;
+  }
+
+  .stage:has(.overview),
+  .stage:has(.project) {
+    --pad-y: 30px;
+    margin-top: 50px;
+  }
+
+  body[data-section="timeline"][data-inspector="on"] .device {
+    align-content: start;
+  }
+
+  body[data-section="timeline"][data-inspector="on"] .stage {
+    margin-top: 50px;
+  }
+
+  .inspector {
+    padding: 0;
+  }
+
+  body[data-inspector="off"] .inspector {
+    display: none;
+  }
+
+  body[data-inspector="off"] .device {
+    grid-template-areas: "profile" "stage" "contacts";
+  }
+
+  body[data-section="stack"] .stage {
+    transition: margin-top var(--t-panel) var(--ease-panel);
+  }
+
+  body[data-section="stack"][data-inspector="on"] .stage {
+    margin-top: 50px;
+  }
+
+  body[data-section="stack"] .device {
+    min-height: calc(100dvh + 82px);
+    align-content: start;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html .stage-body.boot > *,
+  .power .device > * {
+    animation: swap 160ms ease backwards !important;
+  }
+
+  .device {
+    transition: none;
+  }
+}

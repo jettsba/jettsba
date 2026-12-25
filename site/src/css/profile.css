@@ -1,0 +1,336 @@
+/* Profile */
+.profile {
+  grid-area: profile;
+  padding: 18px 18px 20px;
+  overflow: hidden;
+}
+
+/* Screen with a running line */
+.lcd {
+  position: relative;
+  height: 44px;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.06) 1px, transparent 1.4px) 0 0 / 4px 4px,
+    var(--lcd);
+  box-shadow:
+    inset 0 2px 6px rgb(0 0 0 / 0.6),
+    0 0 0 1px #000;
+  overflow: hidden;
+  font:
+    900 19px/44px "Doto",
+    monospace;
+  color: var(--lcd-ink);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.lcd-line {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  transition: opacity 120ms steps(2);
+}
+
+.lcd-line span {
+  white-space: pre;
+}
+
+.lcd-message {
+  position: absolute;
+  inset: 0;
+  padding: 0 12px;
+  color: var(--orange);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity 120ms steps(2);
+}
+
+.lcd[data-message="on"] .lcd-line {
+  opacity: 0;
+}
+
+.lcd[data-message="on"] .lcd-message {
+  opacity: 1;
+}
+
+/* Name and facts */
+.profile-name {
+  margin-top: 22px;
+  font-size: clamp(44px, calc(3.9 * var(--vw, 1vw)), 58px);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+
+.profile-role {
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.facts {
+  margin-top: 16px;
+  display: grid;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 10px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+
+/* Speaker grille, phones only */
+.grille {
+  display: none;
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #a9aaa6 1.3px, transparent 1.7px) 0 0 / 6px 6px;
+  mask: radial-gradient(circle, #000 60%, transparent 62%);
+  opacity: 0.8;
+}
+
+/* Contacts */
+.contacts {
+  grid-area: contacts;
+  padding: 14px 16px 16px;
+  container-type: inline-size;
+}
+
+.contacts > .label {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Language switch next to the title of contacts */
+.lang-mini {
+  margin: -6px -6px;
+  padding: 6px;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--mid);
+}
+
+.lang-mini span {
+  transition: color 220ms var(--ease);
+}
+
+:lang(en) > body .lang-mini span:first-child,
+:lang(ru) > body .lang-mini span:last-child {
+  color: var(--ink);
+}
+
+body[data-section="overview"] .lang-mini {
+  visibility: hidden;
+}
+
+/* Contact keys */
+.contact-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.contact {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.contact:focus-visible {
+  outline: none;
+}
+
+.contact .cap {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  font:
+    500 14px "Spline Sans Mono",
+    monospace;
+}
+
+.contact .cap svg {
+  width: 34px;
+  height: 34px;
+}
+
+.contact .mono {
+  font-size: 9.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* First load */
+.power .lcd {
+  animation: flicker 520ms steps(1) 200ms backwards;
+}
+
+.profile-body {
+  display: contents;
+}
+
+/* Narrow stage */
+@container (width <= 279px) {
+  .contact > :not(.cap) {
+    display: none;
+  }
+}
+
+/* Tablets and desktops */
+@media (width >= 768px) and (height > 560px) {
+  .contact-telegram .cap svg {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* Low windows */
+@media (768px <= width < 1024px) and (height <= 820px), (width >= 768px) and (height < 640px) {
+  .profile-name {
+    margin-top: 16px;
+    font-size: 44px;
+  }
+
+  .facts > div {
+    padding: 4px 0;
+  }
+}
+
+@media (768px <= width < 1024px) and (height <= 700px), (width >= 768px) and (height < 640px) {
+  .profile-name {
+    margin-top: 12px;
+    font-size: 36px;
+  }
+
+  .facts > div:not(:last-child) {
+    display: none;
+  }
+
+  .contact > :not(.cap) {
+    display: none;
+  }
+
+  .contact .cap svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (width >= 768px) and (height <= 620px) {
+  .profile-role {
+    display: none;
+  }
+
+  .profile .lcd {
+    height: 34px;
+  }
+}
+
+/* Phones */
+@media (width < 768px), (height <= 560px) {
+  .profile {
+    padding: 14px;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    transition:
+      grid-template-rows var(--t-panel) var(--ease-panel),
+      --screw-color var(--t-panel) var(--ease-panel);
+  }
+
+  .profile-name {
+    font-size: min(46px, (100vw - 48px) / 7.6);
+    margin-top: 20px;
+    white-space: nowrap;
+  }
+
+  .profile-name br {
+    display: none;
+  }
+
+  .grille {
+    display: block;
+    width: 44px;
+    height: 44px;
+  }
+
+  .profile-body {
+    display: block;
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .profile-body .grille {
+    right: 0;
+    bottom: 0;
+  }
+
+  body:not([data-section="overview"]) .profile {
+    --screw-color: rgb(181 182 178 / 0);
+    grid-template-rows: auto 0fr;
+  }
+
+  body:not([data-section="overview"]) .contacts {
+    display: none;
+  }
+
+  .contact .cap svg {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* Touch screens */
+@media not ((hover: hover) and (pointer: fine)) {
+  .lang-mini {
+    position: relative;
+  }
+}
+
+/* Phones on their side */
+@media (width >= 560px) and (height <= 560px) {
+  .contact .cap {
+    height: 56px;
+    aspect-ratio: auto;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .power .lcd {
+    animation: swap 160ms ease backwards !important;
+  }
+
+  .profile {
+    transition: none;
+  }
+
+  .lcd-line {
+    animation: none;
+  }
+}

@@ -1,0 +1,181 @@
+/* Colors, timings and sizes */
+:root {
+  --body: #cfd0cd;
+  --panel: #e7e8e5;
+  --key-top: #f7f7f5;
+  --key-bottom: #e3e4e1;
+  --paper: #f6f6f4;
+  --ink: #141414;
+  --mid: #9c9d99;
+  --muted: #676864;
+  --line: #c3c4c0;
+  --orange: #ff4f00;
+  --lcd: #151515;
+  --lcd-ink: #f1f1ec;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --t-press: 60ms;
+  --t-release: 160ms;
+  --t-ui: 220ms;
+  --t-panel: 440ms;
+  --ease-panel: cubic-bezier(0.32, 0.72, 0, 1);
+  --key-side: #b4b5b0;
+  --radius: 14px;
+  --inspector-width: 352px;
+  --gap: 12px;
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scrollbar-width: none;
+}
+
+:not(html, body)::-webkit-scrollbar {
+  display: none;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Page */
+body {
+  background: var(--body);
+  color: var(--ink);
+  font:
+    15px/1.45 "Host Grotesk",
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+::selection {
+  background: rgb(255 79 0 / 0.99);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Headlines. Russian letters are wider and heavier, so they get less weight and tighter spacing */
+.headline,
+.profile-name {
+  font-family: "Host Grotesk Head", system-ui, sans-serif;
+}
+
+:is(.headline, .profile-name):lang(ru) {
+  font-weight: 670;
+  letter-spacing: -0.067em;
+}
+
+/* Shared text styles */
+.mono {
+  font-family: "Spline Sans Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.label {
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+kbd {
+  font:
+    500 10px "Spline Sans Mono",
+    monospace;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 0.07);
+  margin-left: 6px;
+}
+
+/* Plain fade, stands in for every movement when motion is reduced */
+@keyframes swap {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Tablets and desktops */
+@media (width >= 768px) and (height > 560px) {
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Low windows */
+@media (768px <= width < 1024px) and (height <= 700px), (width >= 768px) and (height < 640px) {
+  .label {
+    margin-bottom: 8px;
+  }
+}
+
+/* Phones */
+@media (width < 768px), (height <= 560px) {
+  body {
+    overflow: auto;
+    overflow-x: clip;
+  }
+
+  kbd {
+    display: none;
+  }
+
+  html {
+    scrollbar-width: auto;
+  }
+}
+
+/* Touch screens */
+@media not ((hover: hover) and (pointer: fine)) {
+  kbd {
+    display: none;
+  }
+
+  a,
+  button {
+    -webkit-touch-callout: none;
+  }
+}
+
+/* High contrast */
+@media (prefers-contrast: more) {
+  :root {
+    --mid: #5f605c;
+    --muted: #40413e;
+    --line: #8a8b87;
+    --orange: #d64000;
+  }
+}

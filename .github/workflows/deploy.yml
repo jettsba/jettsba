@@ -1,0 +1,54 @@
+# Push to main -> image -> check -> https://jettsba.dev
+name: deploy
+
+on:
+  push:
+    branches: [main]
+    paths: [site/**, deploy/**, .github/workflows/deploy.yml]
+  workflow_dispatch:
+
+concurrency: deploy
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build
+        run: |
+          TAG=sha-${GITHUB_SHA::7}
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          echo "IMAGE=ghcr.io/jettsba/jettsba:$TAG" >> "$GITHUB_ENV"
+          docker build -f deploy/Dockerfile \
+            --label org.opencontainers.image.source=https://github.com/jettsba/jettsba \
+            -t "ghcr.io/jettsba/jettsba:$TAG" .
+
+      - name: Check
+        run: |
+          docker run -d --name site --read-only -p 8080:8080 "$IMAGE"
+          curl -fsS --retry 10 --retry-all-errors --retry-delay 1 -o /dev/null localhost:8080/
+          for url in $(curl -fsS localhost:8080/sitemap.xml | grep -oP '(?<=<loc>https://jettsba.dev)[^<]+'); do
+            curl -fsS "localhost:8080$url" | grep -q 'id="stage"' || { echo "::error::$url is broken"; exit 1; }
+          done
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8080/nothing-here)" = 404
+
+      - name: Push
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u jettsba --password-stdin
+          docker push -q "$IMAGE"
+
+      - name: Deploy
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          install -m 600 /dev/null ~/.ssh/key
+          echo "$SSH_KEY" > ~/.ssh/key
+          echo "${{ secrets.GITHUB_TOKEN }}" | ssh -i ~/.ssh/key jettsba@jettsba.dev "$TAG"

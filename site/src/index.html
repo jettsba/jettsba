@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- meta -->
+    <meta name="author" content="Maxim Kovshar" />
+    <meta name="theme-color" content="#cfd0cd" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/onest-cyrillic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <link rel="stylesheet" href="/css/fonts.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/layout.css" />
+    <link rel="stylesheet" href="/css/keys.css" />
+    <link rel="stylesheet" href="/css/profile.css" />
+    <link rel="stylesheet" href="/css/menu.css" />
+    <link rel="stylesheet" href="/css/overview.css" />
+    <link rel="stylesheet" href="/css/xray.css" />
+    <link rel="stylesheet" href="/css/work.css" />
+    <link rel="stylesheet" href="/css/project.css" />
+    <link rel="stylesheet" href="/css/gallery.css" />
+    <link rel="stylesheet" href="/css/lightbox.css" />
+    <link rel="stylesheet" href="/css/timeline.css" />
+    <link rel="stylesheet" href="/css/stack.css" />
+    <link rel="stylesheet" href="/css/inspector.css" />
+    <link rel="stylesheet" href="/css/scrollbar.css" />
+
+    <!-- modules -->
+    <script type="module" src="/js/main.js"></script>
+  </head>
+  <body>
+    <!-- noscript -->
+    <div class="device">
+      <section class="panel profile" id="profile"></section>
+      <nav class="panel menu" id="menu"></nav>
+      <section class="panel contacts" id="contacts"></section>
+      <main class="panel stage" id="stage" tabindex="-1"></main>
+      <aside class="inspector" id="inspector"></aside>
+    </div>
+
+    <nav class="dial" id="dial">
+      <i class="led on dial-tick" aria-hidden="true"></i>
+      <div class="dial-track" id="dialTrack"></div>
+    </nav>
+  </body>
+</html>

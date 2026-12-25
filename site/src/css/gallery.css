@@ -1,0 +1,315 @@
+/* How much of the old version is shown */
+@property --wipe {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  transition: --wipe 520ms var(--ease);
+}
+
+.gallery.show-before {
+  --wipe: 100%;
+}
+
+.gallery-view {
+  position: relative;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.12),
+    0 10px 22px -16px rgb(0 0 0 / 0.5);
+}
+
+/* Strip */
+.gallery-strip {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle, rgb(0 0 0 / 0.12) 1px, transparent 1.4px) 0 0 / 10px 10px,
+    var(--paper);
+  gap: 24px;
+}
+
+/* Shot */
+.shot {
+  position: relative;
+  flex: 0 0 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.gallery-strip > .shot {
+  flex-basis: calc(100% + 2px);
+  margin: 0 -1px;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Old version and the edge of the wipe */
+.shot .before {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--wipe)) 0 0);
+}
+
+.shot:not(.phones):has(.before)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--wipe);
+  width: min(2px, var(--wipe), 100% - var(--wipe));
+  transform: translateX(-2px);
+  background: var(--orange);
+}
+
+/* Phones */
+.shot.phones {
+  container-type: size;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4%;
+}
+
+.tall .shot {
+  aspect-ratio: 1.42;
+}
+
+.phone {
+  --phone: round(40cqh, 1px);
+  position: relative;
+  flex: none;
+  width: var(--phone);
+  height: round(calc(var(--phone) * 2.104), 1px);
+  --pad: calc(round(calc(var(--phone) / var(--zoom, 1) * 0.03), 1px) * var(--zoom, 1));
+  padding: var(--pad);
+  border-radius: calc(var(--phone) * 0.175);
+  background: #050505;
+  --rim: inset 0 0 0 calc(var(--zoom, 1) * 1.5px) #7d7e79;
+  box-shadow:
+    0 0 0 calc(var(--zoom, 1) * 1px) #262624,
+    var(--rim),
+    0 calc(var(--phone) * 0.088) calc(var(--phone) * 0.15) calc(var(--phone) * -0.075)
+      rgb(0 0 0 / 0.55);
+}
+
+.phone.landed {
+  box-shadow: var(--rim);
+}
+
+.phone img {
+  border-radius: calc(var(--phone) * 0.145);
+}
+
+.shot .phone .before {
+  inset: var(--pad);
+  width: calc(100% - var(--pad) * 2);
+  height: calc(100% - var(--pad) * 2);
+}
+
+.phone::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--phone) * 0.063);
+  left: 50%;
+  width: calc(var(--phone) * 0.29);
+  height: calc(var(--phone) * 0.086);
+  border-radius: 99px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.tall .phone {
+  --phone: round(39.5cqh, 1px);
+}
+
+/* Side keys */
+.gallery-side {
+  position: absolute;
+  top: 50%;
+  justify-content: center;
+  width: 38px;
+  height: 44px;
+  margin-top: -22px;
+  padding: 0;
+  transition:
+    margin-top 190ms cubic-bezier(0.3, 1.45, 0.55, 1),
+    box-shadow 160ms var(--ease);
+}
+
+.gallery-side:active,
+.gallery-side.down {
+  transform: none;
+  margin-top: calc(-22px + var(--lift));
+  transition:
+    margin-top 45ms ease-out,
+    box-shadow 45ms ease-out;
+}
+
+.gallery-side[data-step="-1"] {
+  left: -17px;
+}
+
+.gallery-side[data-step="1"] {
+  right: -17px;
+}
+
+/* Keys below */
+.gallery-foot {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+
+.gallery-keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 8px;
+}
+
+/* Before and after key */
+.gallery-before {
+  position: absolute;
+  z-index: 1;
+  right: 14px;
+  bottom: 16px;
+}
+
+.gallery-strip img {
+  cursor: zoom-in;
+}
+
+/* Link to an album in the text */
+.album {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* No shots yet */
+.gallery-empty {
+  position: relative;
+  container-type: size;
+  height: 236px;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 0.08),
+    0 0 0 1px rgb(0 0 0 / 0.08);
+  overflow: hidden;
+}
+
+.gallery-empty .cover {
+  --unit: 1.7px;
+  padding-bottom: 20px;
+}
+
+.gallery-empty p {
+  position: absolute;
+  inset: auto 0 12px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Phones */
+@media (width < 768px), (height <= 560px) {
+  .gallery-side {
+    display: none;
+  }
+
+  .gallery {
+    gap: 16px;
+  }
+
+  .gallery-foot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gallery-keys {
+    justify-self: stretch;
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    margin: -4px calc(var(--pad-x) * -1);
+    padding: 4px var(--pad-x) 8px;
+    overflow-x: auto;
+    touch-action: pan-x;
+  }
+
+  .gallery-keys > * {
+    flex: none;
+  }
+
+  .gallery-before {
+    right: 8px;
+    bottom: 10px;
+    padding: 5px 9px;
+    font-size: 10px;
+  }
+
+  .tall .gallery-strip {
+    gap: 0;
+    background: none;
+    border-radius: 0;
+    margin: 0 calc(var(--pad-x) * -1) -28px;
+  }
+
+  .tall .gallery-view {
+    box-shadow: none;
+  }
+
+  .tall .shot {
+    container-type: normal;
+    flex: 0 0 auto;
+    aspect-ratio: auto;
+    overflow: visible;
+    scroll-snap-align: none;
+    margin: 0;
+    padding: 4px 0 54px;
+    gap: 14px;
+  }
+
+  .tall .shot:first-child {
+    padding-left: 17vw;
+  }
+
+  .tall .shot:last-child {
+    padding-right: 17vw;
+  }
+
+  .tall .shot + .shot {
+    margin-left: 14px;
+  }
+
+  .tall .phone {
+    --phone: round(min(68vw, 40vh + 80px), 1px);
+    scroll-snap-align: center;
+  }
+}
+
+/* Touch screens */
+@media not ((hover: hover) and (pointer: fine)) {
+  .album {
+    position: relative;
+  }
+}

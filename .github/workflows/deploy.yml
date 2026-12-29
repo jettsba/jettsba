@@ -51,4 +51,4 @@ jobs:
           echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           install -m 600 /dev/null ~/.ssh/key
           echo "$SSH_KEY" > ~/.ssh/key
-          echo "${{ secrets.GITHUB_TOKEN }}" | ssh -i ~/.ssh/key jettsba@jettsba.dev "$TAG"
+          echo "${{ secrets.GITHUB_TOKEN }}" | ssh -i ~/.ssh/key github@jettsba.dev "$TAG"

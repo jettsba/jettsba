@@ -211,7 +211,10 @@
 
 /* Phones */
 @media (width < 768px), (height <= 560px) {
+  /* While .project slides in, its transform makes it the containing block of the keys,
+     and the grid area from above would squeeze them at the right edge */
   .project-keys {
+    grid-area: auto;
     position: absolute;
     top: calc(-50px - var(--pad-y));
     left: calc(-1 * var(--pad-x));

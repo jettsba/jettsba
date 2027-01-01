@@ -13,7 +13,7 @@ H2 = "with a high bar."
 ROWS = [("STACK", "React · TypeScript · JavaScript"),
         ("STATUS", "Open to work")]
 HANDLE = "jettsba"
-B_LABEL, B_TEXT, B_RANK = "BUG BOUNTY", "Top 250 on Standoff 365 in 2026", "222"
+B_LABEL, B_TEXT, B_RANK = "BUG BOUNTY", "Top 250 on Standoff 365 in 2026", "232"
 
 
 def screen(x, y, w, h, rx, step, op, stroke=""):
@@ -97,7 +97,7 @@ open("banner.svg", "w").write(svg)
 print(len(svg) // 1024, "KB")
 
 
-# bounty strip: its own image so it can link to the Standoff profile
+# bounty strip: its own image so it can link to the Standoff ranking
 SH = 76
 fonts = svg[svg.index("@font-face"):svg.index(".lcd {")]
 strip = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{SH}" viewBox="0 0 {W} {SH}">

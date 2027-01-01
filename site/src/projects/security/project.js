@@ -20,8 +20,8 @@ export default {
   also: ["Web pentesting", "Go", "SQLite"],
   links: [
     {
-      label: { en: "Standoff 365 profile", ru: "Профиль на Standoff 365" },
-      href: "https://standoff365.com/profile/jettsba/",
+      label: { en: "Standoff 365 ranking", ru: "Рейтинг Standoff 365" },
+      href: "https://standoff365.com/ratings?sort=bug_bounty_asc&period=year_2026&page=31",
     },
   ],
 
@@ -35,7 +35,7 @@ export default {
     { id: "cvp", label: { en: "CVP", ru: "CVP" } },
   ],
   stats: [
-    { value: "222", label: { en: "place in 2026", ru: "место за 2026 год" } },
+    { value: "232", label: { en: "place in 2026", ru: "место за 2026 год" } },
     { value: "8,700", label: { en: "points", ru: "баллов" } },
     { value: "6", label: { en: "accepted reports", ru: "принятых отчетов" } },
   ],
